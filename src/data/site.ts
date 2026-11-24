@@ -22,6 +22,7 @@ export const LINKS = {
   discord: 'https://discord.gg/beFeTaPH6v',
   dragonfruitSite: 'https://dragonfruit-slicer.com',
   dragonfruitTranslate: 'https://translate.dragonfruit-slicer.com',
+  openCollective: 'https://opencollective.com/openresinalliance',
   rss: '/rss.xml',
   email: 'mailto:github@openresin.org',
 } as const;
