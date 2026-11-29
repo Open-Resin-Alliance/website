@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T15:38:04.054Z",
+  "generatedAt": "2026-11-29T15:39:08.219Z",
   "source": "https://api.opencollective.com/graphql/v2",
   "collective": {
     "name": "Open Resin Alliance",
@@ -19,7 +19,7 @@
   "totals": {
     "backers": 18,
     "contributors": 22,
-    "raised": 2578,
+    "raised": 2608,
     "currency": "USD"
   },
   "backers": [
@@ -58,7 +58,7 @@
       "imageUrl": "https://images.opencollective.com/guest-29653113/avatar.png",
       "url": "https://opencollective.com/guest-29653113",
       "since": "2026-08-29T08:46:13.818Z",
-      "amount": 190,
+      "amount": 220,
       "currency": "USD",
       "recurring": true,
       "frequency": "MONTHLY",
