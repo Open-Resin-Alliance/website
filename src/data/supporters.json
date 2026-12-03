@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T02:49:22.871Z",
+  "generatedAt": "2026-12-03T07:37:25.964Z",
   "source": "https://api.opencollective.com/graphql/v2",
   "collective": {
     "name": "Open Resin Alliance",
@@ -19,7 +19,7 @@
   "totals": {
     "backers": 18,
     "contributors": 22,
-    "raised": 2608,
+    "raised": 2860,
     "currency": "USD"
   },
   "backers": [
@@ -30,7 +30,7 @@
       "imageUrl": "https://images.opencollective.com/siraya-tech/6749c80/avatar.png",
       "url": "https://opencollective.com/siraya-tech",
       "since": "2026-08-24T04:08:22.208Z",
-      "amount": 600,
+      "amount": 800,
       "currency": "USD",
       "recurring": true,
       "frequency": "MONTHLY",
@@ -66,6 +66,20 @@
       "recurringAmount": 30
     },
     {
+      "name": "Concepts 3D",
+      "slug": "concepts3d",
+      "type": "ORGANIZATION",
+      "imageUrl": "https://images.opencollective.com/concepts3d/8ba9504/logo.png",
+      "url": "https://concepts3d.ca",
+      "since": "2026-08-27T22:33:12.638Z",
+      "amount": 60,
+      "currency": "USD",
+      "recurring": true,
+      "frequency": "MONTHLY",
+      "frequencyLabel": "Monthly",
+      "recurringAmount": 15
+    },
+    {
       "name": "Kryz Slaughter",
       "slug": "kryz-slaughter",
       "type": "INDIVIDUAL",
@@ -94,20 +108,6 @@
       "recurringAmount": 15
     },
     {
-      "name": "Concepts 3D",
-      "slug": "concepts3d",
-      "type": "ORGANIZATION",
-      "imageUrl": "https://images.opencollective.com/concepts3d/8ba9504/logo.png",
-      "url": "https://concepts3d.ca",
-      "since": "2026-08-27T22:33:12.638Z",
-      "amount": 45,
-      "currency": "USD",
-      "recurring": true,
-      "frequency": "MONTHLY",
-      "frequencyLabel": "Monthly",
-      "recurringAmount": 15
-    },
-    {
       "name": "Runklestiltskin",
       "slug": "guest-4717e1d9",
       "type": "INDIVIDUAL",
@@ -120,6 +120,20 @@
       "frequency": "MONTHLY",
       "frequencyLabel": "Monthly",
       "recurringAmount": 15.5
+    },
+    {
+      "name": "Emerald",
+      "slug": "emerald-10002623",
+      "type": "INDIVIDUAL",
+      "imageUrl": "https://images.opencollective.com/emerald-10002623/5f0abe5/avatar.png",
+      "url": "https://opencollective.com/emerald-10002623",
+      "since": "2026-11-13T14:19:19.246Z",
+      "amount": 30,
+      "currency": "USD",
+      "recurring": true,
+      "frequency": "MONTHLY",
+      "frequencyLabel": "Monthly",
+      "recurringAmount": 16.5
     },
     {
       "name": "Viznoman",
@@ -136,32 +150,32 @@
       "recurringAmount": 15
     },
     {
+      "name": "Sump Sea Foundry",
+      "slug": "sump-sea-foundry",
+      "type": "INDIVIDUAL",
+      "imageUrl": "https://images.opencollective.com/sump-sea-foundry/ddff1a0/avatar.png",
+      "url": "https://opencollective.com/sump-sea-foundry",
+      "since": "2026-11-13T14:13:40.526Z",
+      "amount": 24,
+      "currency": "USD",
+      "recurring": true,
+      "frequency": "MONTHLY",
+      "frequencyLabel": "Monthly",
+      "recurringAmount": 13.2
+    },
+    {
       "name": "Cunabula",
       "slug": "cunabula",
       "type": "INDIVIDUAL",
       "imageUrl": "https://images.opencollective.com/cunabula/99ca552/avatar.png",
       "url": "https://opencollective.com/cunabula",
       "since": "2026-08-26T18:30:17.363Z",
-      "amount": 15,
+      "amount": 20,
       "currency": "USD",
       "recurring": true,
       "frequency": "MONTHLY",
       "frequencyLabel": "Monthly",
       "recurringAmount": 5.75
-    },
-    {
-      "name": "Emerald",
-      "slug": "emerald-10002623",
-      "type": "INDIVIDUAL",
-      "imageUrl": "https://images.opencollective.com/emerald-10002623/5f0abe5/avatar.png",
-      "url": "https://opencollective.com/emerald-10002623",
-      "since": "2026-11-13T14:19:19.246Z",
-      "amount": 15,
-      "currency": "USD",
-      "recurring": true,
-      "frequency": "MONTHLY",
-      "frequencyLabel": "Monthly",
-      "recurringAmount": 16.5
     },
     {
       "name": "Tom",
@@ -178,27 +192,13 @@
       "recurringAmount": 5
     },
     {
-      "name": "Sump Sea Foundry",
-      "slug": "sump-sea-foundry",
-      "type": "INDIVIDUAL",
-      "imageUrl": "https://images.opencollective.com/sump-sea-foundry/ddff1a0/avatar.png",
-      "url": "https://opencollective.com/sump-sea-foundry",
-      "since": "2026-11-13T14:13:40.526Z",
-      "amount": 12,
-      "currency": "USD",
-      "recurring": true,
-      "frequency": "MONTHLY",
-      "frequencyLabel": "Monthly",
-      "recurringAmount": 13.2
-    },
-    {
       "name": "MachineMenace",
       "slug": "machinemenace",
       "type": "INDIVIDUAL",
       "imageUrl": "https://images.opencollective.com/machinemenace/avatar.png",
       "url": "https://opencollective.com/machinemenace",
       "since": "2026-10-17T21:33:40.397Z",
-      "amount": 5,
+      "amount": 10,
       "currency": "USD",
       "recurring": true,
       "frequency": "MONTHLY",
