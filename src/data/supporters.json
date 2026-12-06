@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:43:23.787Z",
+  "generatedAt": "2026-12-06T15:44:51.792Z",
   "source": "https://api.opencollective.com/graphql/v2",
   "collective": {
     "name": "Open Resin Alliance",
@@ -7,7 +7,7 @@
     "imageUrl": "https://images.opencollective.com/openresinalliance/879f0f1/logo.png",
     "website": null,
     "url": "https://opencollective.com/openresinalliance",
-    "totalFinancialContributors": 18
+    "totalFinancialContributors": 19
   },
   "host": {
     "name": "Open Source Collective",
@@ -17,9 +17,9 @@
     "url": "https://oscollective.org/"
   },
   "totals": {
-    "backers": 18,
-    "contributors": 22,
-    "raised": 2860,
+    "backers": 19,
+    "contributors": 23,
+    "raised": 2982.2,
     "currency": "USD"
   },
   "backers": [
@@ -64,6 +64,20 @@
       "frequency": "MONTHLY",
       "frequencyLabel": "Monthly",
       "recurringAmount": 30
+    },
+    {
+      "name": "Alexander",
+      "slug": "missing-link-productions",
+      "type": "INDIVIDUAL",
+      "imageUrl": "https://images.opencollective.com/missing-link-productions/49f6f70/avatar.png",
+      "url": "https://opencollective.com/missing-link-productions",
+      "since": "2026-12-06T00:22:55.726Z",
+      "amount": 107.2,
+      "currency": "USD",
+      "recurring": true,
+      "frequency": "YEARLY",
+      "frequencyLabel": "Yearly",
+      "recurringAmount": 107.2
     },
     {
       "name": "Concepts 3D",
@@ -122,6 +136,20 @@
       "recurringAmount": 15.5
     },
     {
+      "name": "Viznoman",
+      "slug": "viznoman",
+      "type": "INDIVIDUAL",
+      "imageUrl": "https://images.opencollective.com/viznoman/11202c6/avatar.png",
+      "url": "https://opencollective.com/viznoman",
+      "since": "2026-10-07T06:40:58.245Z",
+      "amount": 45,
+      "currency": "USD",
+      "recurring": true,
+      "frequency": "MONTHLY",
+      "frequencyLabel": "Monthly",
+      "recurringAmount": 15
+    },
+    {
       "name": "Emerald",
       "slug": "emerald-10002623",
       "type": "INDIVIDUAL",
@@ -134,20 +162,6 @@
       "frequency": "MONTHLY",
       "frequencyLabel": "Monthly",
       "recurringAmount": 16.5
-    },
-    {
-      "name": "Viznoman",
-      "slug": "viznoman",
-      "type": "INDIVIDUAL",
-      "imageUrl": "https://images.opencollective.com/viznoman/11202c6/avatar.png",
-      "url": "https://opencollective.com/viznoman",
-      "since": "2026-10-07T06:40:58.245Z",
-      "amount": 30,
-      "currency": "USD",
-      "recurring": true,
-      "frequency": "MONTHLY",
-      "frequencyLabel": "Monthly",
-      "recurringAmount": 15
     },
     {
       "name": "Sump Sea Foundry",
