@@ -12,9 +12,9 @@ featured: false
 draft: false
 ---
 
-The **Formlabs Form Studio 1** (`CLRK-1-2`) is a networked resin printer that runs its own local job service. PreForm discovers it over mDNS and talks to it on the LAN; the printer is designed to be reachable by the slicer without a cloud account. That local-first model is one of the good parts of the machine. It is also where we found a file-handling issue that could be turned into full control of the printer.
+The **Formlabs Form Studio 1** (`CLRK-1-2`) is a networked resin printer that runs its own local job service. PreForm discovers it over mDNS and talks to it on the LAN; the printer is designed to be reachable by the slicer without a cloud account. That local-first model is one of the good parts of the machine. It is also where Formlabs independently found and fixed a file-handling issue, without our help.
 
-Formlabs fixed it in **1.0.1-3209**, released on **8 December 2026**. The update is now deployed to printers through the on-device updater.
+The fix landed in **1.0.1-3209**, released on **8 December 2026**. The update is now deployed to printers through the on-device updater.
 
 > **If your printer is on 1.0.0-3191 or earlier, update to 1.0.1-3209 now.**
 
@@ -39,9 +39,9 @@ The Form Studio 1 is one of those audits. We published our [hands-on review](/bl
 
 ## Disclosure and VDP scope
 
-We could not submit this through Formlabs' vulnerability disclosure programme at the time: neither the Form 4 nor the Form Studio 1 generation was in the programme's scope. We would welcome both generations being added. A VDP that covers the hardware a vendor currently sells is the right place for researchers to send findings privately, and it gives the vendor a chance to fix the issue before it is public.
+Formlabs found and fixed this issue independently, without our help; this was not a missed VDP submission. The programme still did not cover the Form 4 or Form Studio 1 generation when we looked, and we would welcome both being added. A VDP that covers the hardware a vendor currently sells is the right place for researchers to send findings privately, and it gives the vendor a chance to fix the issue before it is public.
 
-For this report there was no VDP route. We are publishing the conceptual details after 1.0.1 became available.
+We are publishing this conceptual follow-up after 1.0.1 became available; again, Formlabs did not need us to find or fix it.
 
 ## At a glance
 
@@ -71,6 +71,10 @@ For this report there was no VDP route. We are publishing the conceptual details
         <td><strong>1.0.1-3209</strong>, released 8 December 2026</td>
       </tr>
       <tr>
+        <th scope="row">Discovery</th>
+        <td>Formlabs, independently and without ORA's help</td>
+      </tr>
+      <tr>
         <th scope="row">Exposure</th>
         <td>Local network; no authentication required</td>
       </tr>
@@ -96,7 +100,7 @@ For this report there was no VDP route. We are publishing the conceptual details
 
 We tested **1.0.0-3191**. The vulnerable upload path is also present in **0.9.3-3056**, and we have no reason to believe other earlier builds differ. The 1.0.1-3209 image contains the fix.
 
-## What we found
+## The issue
 
 ### The upload path
 
@@ -139,8 +143,8 @@ This is a separate fix from the upload-path issue, not the same bug. Both are in
 
 ## Timeline
 
-- **26 November 2026** - we confirmed the write primitive and the full-control chain on a stock 1.0.0-3191 printer.
-- **8 December 2026** - Formlabs released 1.0.1-3209 with the upload-path fix; the on-device updater has deployed it.
+- **26 November 2026** - we independently reproduced the issue on a stock 1.0.0-3191 printer while reviewing the machine.
+- **8 December 2026** - Formlabs independently found and fixed the issue in 1.0.1-3209; the on-device updater has deployed it.
 - **9 December 2026** - this conceptual write-up, after the fix was available. Formlabs' VDP did not cover the Form 4 or Form Studio 1 generation at the time.
 
 ## Sources
