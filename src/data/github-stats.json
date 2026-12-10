@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:13:03.715Z",
+  "generatedAt": "2026-12-10T22:57:04.678Z",
   "source": "https://api.github.com/orgs/Open-Resin-Alliance",
   "org": {
     "login": "Open-Resin-Alliance",
@@ -10,16 +10,16 @@
     "blog": "https://openresin.org",
     "email": "info@openresin.org",
     "publicRepos": 22,
-    "followers": 35,
+    "followers": 36,
     "createdAt": "2024-08-15T14:06:53Z"
   },
   "totals": {
     "repos": 19,
-    "forks": 62,
-    "stars": 129,
+    "forks": 63,
+    "stars": 132,
     "openIssues": 201,
-    "openPulls": 41,
-    "commits": 5267,
+    "openPulls": 43,
+    "commits": 5269,
     "contributors": 21,
     "languages": {
       "Rust": 7,
@@ -203,9 +203,9 @@
       "language": "TypeScript",
       "license": "MIT",
       "stars": 1,
-      "forks": 3,
+      "forks": 4,
       "openIssues": 0,
-      "openPulls": 1,
+      "openPulls": 2,
       "commits": 113,
       "watchers": null,
       "isFork": false,
@@ -337,10 +337,10 @@
       "homepage": "https://dragonfruit-slicer.com",
       "language": "TypeScript",
       "license": "AGPL-3.0",
-      "stars": 104,
+      "stars": 107,
       "forks": 41,
       "openIssues": 199,
-      "openPulls": 31,
+      "openPulls": 32,
       "commits": 4090,
       "watchers": null,
       "isFork": false,
@@ -350,8 +350,8 @@
       "topics": [],
       "defaultBranch": "main",
       "createdAt": "2025-11-11T20:44:18Z",
-      "updatedAt": "2026-12-07T08:30:55Z",
-      "pushedAt": "2026-12-09T19:32:46Z",
+      "updatedAt": "2026-12-10T19:52:19Z",
+      "pushedAt": "2026-12-10T16:21:44Z",
       "latestRelease": {
         "repo": "DragonFruit",
         "tag": "preview_aaron_support-halo",
@@ -500,7 +500,7 @@
       "defaultBranch": "main",
       "createdAt": "2023-01-03T16:28:23Z",
       "updatedAt": "2026-11-10T17:25:43Z",
-      "pushedAt": "2026-11-27T19:01:48Z",
+      "pushedAt": "2026-12-10T21:57:19Z",
       "latestRelease": {
         "repo": "Odyssey",
         "tag": "BRANCH_klipper_refactor",
@@ -817,7 +817,7 @@
       "forks": 0,
       "openIssues": 0,
       "openPulls": 0,
-      "commits": 298,
+      "commits": 300,
       "watchers": null,
       "isFork": false,
       "isTemplate": false,
@@ -827,7 +827,7 @@
       "defaultBranch": "main",
       "createdAt": "2025-02-09T23:58:09Z",
       "updatedAt": "2026-11-12T16:21:36Z",
-      "pushedAt": "2026-12-09T02:47:19Z",
+      "pushedAt": "2026-12-09T21:39:02Z",
       "latestRelease": null,
       "latestStableRelease": null,
       "recentReleases": []
@@ -1207,6 +1207,159 @@
   ],
   "activity": [
     {
+      "repo": "df-plugin-lys",
+      "date": "2026-12-10T20:42:50Z",
+      "actor": "umag",
+      "avatar": "https://avatars.githubusercontent.com/u/2269529?",
+      "kind": "pull_request",
+      "title": "opened pull request #22",
+      "url": null
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-10T10:39:30Z",
+      "actor": "KineticSyntax",
+      "avatar": "https://avatars.githubusercontent.com/u/62876976?",
+      "kind": "issue",
+      "title": "closed issue #762",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/762"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-10T06:27:21Z",
+      "actor": "AJRubenstein",
+      "avatar": "https://avatars.githubusercontent.com/u/46571410?",
+      "kind": "pull_request",
+      "title": "labeled pull request #1161",
+      "url": null
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-10T06:27:21Z",
+      "actor": "AJRubenstein",
+      "avatar": "https://avatars.githubusercontent.com/u/46571410?",
+      "kind": "pull_request",
+      "title": "opened pull request #1161",
+      "url": null
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-10T03:34:30Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "pull_request",
+      "title": "merged pull request #1160",
+      "url": null
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-10T03:07:39Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "pull_request",
+      "title": "labeled pull request #1160",
+      "url": null
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-10T03:07:16Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "pull_request",
+      "title": "labeled pull request #1160",
+      "url": null
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-10T03:06:32Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "pull_request",
+      "title": "opened pull request #1160",
+      "url": null
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-09T23:05:16Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "push",
+      "title": "pushed commits to as-v3-additions-b2",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-09T21:56:48Z",
+      "actor": "github-actions[bot]",
+      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
+      "kind": "issue",
+      "title": "labeled issue #1159",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1159"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-09T21:56:30Z",
+      "actor": "wmvogelsang",
+      "avatar": "https://avatars.githubusercontent.com/u/36411964?",
+      "kind": "issue",
+      "title": "labeled issue #1159",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1159"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-09T21:56:30Z",
+      "actor": "wmvogelsang",
+      "avatar": "https://avatars.githubusercontent.com/u/36411964?",
+      "kind": "issue",
+      "title": "opened issue #1159",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1159"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-09T21:45:11Z",
+      "actor": "wmvogelsang",
+      "avatar": "https://avatars.githubusercontent.com/u/36411964?",
+      "kind": "issue",
+      "title": "closed issue #1158",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1158"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-09T21:26:05Z",
+      "actor": "github-actions[bot]",
+      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
+      "kind": "issue",
+      "title": "labeled issue #1158",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1158"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-09T21:25:38Z",
+      "actor": "wmvogelsang",
+      "avatar": "https://avatars.githubusercontent.com/u/36411964?",
+      "kind": "issue",
+      "title": "labeled issue #1158",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1158"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-09T21:25:38Z",
+      "actor": "wmvogelsang",
+      "avatar": "https://avatars.githubusercontent.com/u/36411964?",
+      "kind": "issue",
+      "title": "opened issue #1158",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1158"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-09T21:16:14Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "push",
+      "title": "pushed commits to feat/auto-supports-v3",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
+    },
+    {
       "repo": "DragonFruit",
       "date": "2026-12-09T16:53:26Z",
       "actor": "DasBauert",
@@ -1267,160 +1420,6 @@
       "avatar": "https://avatars.githubusercontent.com/u/82802232?",
       "kind": "pull_request",
       "title": "opened pull request #1155",
-      "url": null
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-09T02:29:22Z",
-      "actor": "SinXIV",
-      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
-      "kind": "push",
-      "title": "pushed commits to sin/PLS",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-08T07:26:14Z",
-      "actor": "aaron1138",
-      "avatar": "https://avatars.githubusercontent.com/u/179084298?",
-      "kind": "create",
-      "title": "created as-v3-additions-b2",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
-    },
-    {
-      "repo": "website",
-      "date": "2026-12-07T20:09:56Z",
-      "actor": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "push",
-      "title": "pushed commits to main",
-      "url": "https://github.com/Open-Resin-Alliance/website",
-      "burst": 2
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-07T19:22:26Z",
-      "actor": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "pull_request",
-      "title": "labeled pull request #1154",
-      "url": null
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-07T19:16:57Z",
-      "actor": "SinXIV",
-      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
-      "kind": "pull_request",
-      "title": "opened pull request #1154",
-      "url": null
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-07T19:16:25Z",
-      "actor": "SinXIV",
-      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
-      "kind": "pull_request",
-      "title": "closed pull request #1153",
-      "url": null
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-07T19:16:25Z",
-      "actor": "SinXIV",
-      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
-      "kind": "pull_request",
-      "title": "opened pull request #1153",
-      "url": null
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-07T16:57:32Z",
-      "actor": "SinXIV",
-      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
-      "kind": "push",
-      "title": "pushed commits to sin/voxl-read-path",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
-    },
-    {
-      "repo": "compliance",
-      "date": "2026-12-07T03:25:17Z",
-      "actor": "PaulGD03",
-      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
-      "kind": "public",
-      "title": "made the repository public",
-      "url": "https://github.com/Open-Resin-Alliance/compliance"
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-07T01:50:08Z",
-      "actor": "PaulGD03",
-      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
-      "kind": "pull_request",
-      "title": "labeled pull request #1152",
-      "url": null
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-07T01:50:08Z",
-      "actor": "PaulGD03",
-      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
-      "kind": "pull_request",
-      "title": "opened pull request #1152",
-      "url": null
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-06T22:36:13Z",
-      "actor": "PaulGD03",
-      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
-      "kind": "pull_request",
-      "title": "closed pull request #869",
-      "url": null
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-06T20:51:57Z",
-      "actor": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "pull_request",
-      "title": "labeled pull request #1150",
-      "url": null
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-06T20:29:02Z",
-      "actor": "SinXIV",
-      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
-      "kind": "push",
-      "title": "pushed commits to sin/PLS",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
-    },
-    {
-      "repo": "df-plugin-anycubic",
-      "date": "2026-12-06T20:28:36Z",
-      "actor": "SinXIV",
-      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
-      "kind": "push",
-      "title": "pushed commits to sin/PLS",
-      "url": "https://github.com/Open-Resin-Alliance/df-plugin-anycubic"
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-06T19:56:14Z",
-      "actor": "PaulGD03",
-      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
-      "kind": "create",
-      "title": "created feat/auto-supports-v3",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-06T19:30:50Z",
-      "actor": "SinXIV",
-      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
-      "kind": "pull_request",
-      "title": "labeled pull request #1092",
       "url": null
     }
   ],
