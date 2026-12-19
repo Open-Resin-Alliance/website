@@ -675,6 +675,15 @@ a.card:hover,
   margin-top: 1.15em;
 }
 
+/* The global margin reset wipes KaTeX's display spacing, leaving equations tight
+   against the prose around them. Restore breathing room and let wide displays
+   scroll in place rather than widen the page. */
+.prose .katex-display {
+  margin-block: 1.15rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 /* A prose block that opens with a heading sits directly under a page head, whose
    own bottom border is already the separator. Without this the heading stacks its
    section rule and lead-in margin under that border - two rules and about 130px

@@ -17,6 +17,7 @@
     "stats:offline": "node scripts/fetch-github-stats.mjs --offline && node scripts/fetch-open-collective.mjs --offline"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.1",
     "@astrojs/mdx": "^8.0.1",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
@@ -24,6 +25,7 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.3.2",
+    "katex": "^0.19.1",
     "satori": "^0.33.4",
     "satori-html": "^0.3.2"
   },

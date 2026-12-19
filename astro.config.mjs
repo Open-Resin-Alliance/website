@@ -1,7 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
+import { katexMath } from './src/lib/satteri-math.mjs';
 import socialCards from './src/og/integration.mjs';
 
 // https://astro.build/config
@@ -21,6 +23,10 @@ export default defineConfig({
     }),
   ],
   markdown: {
+    processor: satteri({
+      features: { math: true },
+      mdastPlugins: [katexMath],
+    }),
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark-dimmed' },
       wrap: false,
