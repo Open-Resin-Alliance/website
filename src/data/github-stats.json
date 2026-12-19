@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T12:55:02.651Z",
+  "generatedAt": "2026-12-19T12:22:34.659Z",
   "source": "https://api.github.com/orgs/Open-Resin-Alliance",
   "org": {
     "login": "Open-Resin-Alliance",
@@ -16,10 +16,10 @@
   "totals": {
     "repos": 19,
     "forks": 67,
-    "stars": 139,
+    "stars": 140,
     "openIssues": 202,
     "openPulls": 45,
-    "commits": 5299,
+    "commits": 5301,
     "contributors": 21,
     "languages": {
       "Rust": 7,
@@ -337,7 +337,7 @@
       "homepage": "https://dragonfruit-slicer.com",
       "language": "TypeScript",
       "license": "AGPL-3.0",
-      "stars": 113,
+      "stars": 114,
       "forks": 45,
       "openIssues": 201,
       "openPulls": 31,
@@ -350,7 +350,7 @@
       "topics": [],
       "defaultBranch": "main",
       "createdAt": "2025-11-11T20:44:18Z",
-      "updatedAt": "2026-12-18T12:24:24Z",
+      "updatedAt": "2026-12-18T21:03:19Z",
       "pushedAt": "2026-12-17T20:44:12Z",
       "latestRelease": {
         "repo": "DragonFruit",
@@ -817,7 +817,7 @@
       "forks": 0,
       "openIssues": 0,
       "openPulls": 0,
-      "commits": 315,
+      "commits": 317,
       "watchers": null,
       "isFork": false,
       "isTemplate": false,
@@ -827,7 +827,7 @@
       "defaultBranch": "main",
       "createdAt": "2025-02-09T23:58:09Z",
       "updatedAt": "2026-11-12T16:21:36Z",
-      "pushedAt": "2026-12-17T13:43:30Z",
+      "pushedAt": "2026-12-18T13:18:45Z",
       "latestRelease": null,
       "latestStableRelease": null,
       "recentReleases": []
@@ -1208,6 +1208,15 @@
   "activity": [
     {
       "repo": "DragonFruit",
+      "date": "2026-12-17T20:44:13Z",
+      "actor": "SinXIV",
+      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
+      "kind": "push",
+      "title": "pushed commits to sin/native-import-pool",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
+    },
+    {
+      "repo": "DragonFruit",
       "date": "2026-12-17T19:36:10Z",
       "actor": "SinXIV",
       "avatar": "https://avatars.githubusercontent.com/u/29101872?",
@@ -1379,7 +1388,7 @@
       "kind": "push",
       "title": "pushed commits to main",
       "url": "https://github.com/Open-Resin-Alliance/.github",
-      "burst": 8
+      "burst": 7
     }
   ],
   "warnings": [],
