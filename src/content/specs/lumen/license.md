@@ -10,7 +10,7 @@ order: 22
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/22-license.md"
-sourceRef: "5b4cc78"
+sourceRef: "61476cc"
 syncedAt: "2026-12-19"
 ---
 

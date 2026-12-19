@@ -10,7 +10,7 @@ order: 18
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/18-comparison.md"
-sourceRef: "5b4cc78"
+sourceRef: "61476cc"
 syncedAt: "2026-12-19"
 ---
 

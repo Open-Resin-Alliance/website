@@ -10,7 +10,7 @@ order: 6
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/06-prof.md"
-sourceRef: "5b4cc78"
+sourceRef: "61476cc"
 syncedAt: "2026-12-19"
 ---
 
@@ -67,7 +67,7 @@ under `presence.prof` ([§11](/specs/lumen/validation#11-reader-validation-requi
   "printer": {
     "name": "Ares 12K",
     "manufacturer": "Open Resin Alliance",
-    "uses_tilting_vat": false,
+    "uses_tilting_vat": true,
     "display_width_px": 11520,
     "display_height_px": 6480,
     "pixel_size_um": 19,
@@ -182,6 +182,8 @@ under `presence.prof` ([§11](/specs/lumen/validation#11-reader-validation-requi
   PROF is the reusable template that MAY have been used to produce META, but
   META may diverge (e.g., if the user tweaked exposure for this specific print).
 - `smart_kinematics` is a META-level, file-wide opt-in and is not part of `PROF.settings`.
-  `PROF.printer.uses_tilting_vat` describes the mechanism of the printer the profile targets.
+  `PROF.printer.uses_tilting_vat` describes the mechanism of the printer the profile targets;
+  when a profile carries a printer definition and non-zero tilt values in its `settings`,
+  it is `true`.
 - `extra` carries vendor-specific profile metadata (e.g., DragonFruit's internal
   profile store serialization format).

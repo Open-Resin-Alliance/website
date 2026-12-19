@@ -10,7 +10,7 @@ order: 12
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/12-compression.md"
-sourceRef: "5b4cc78"
+sourceRef: "61476cc"
 syncedAt: "2026-12-19"
 ---
 

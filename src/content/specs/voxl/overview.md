@@ -8,7 +8,7 @@ order: 1
 isIndex: true
 sourceRepo: "DragonFruit"
 sourcePath: "docs/dev/voxl-format-spec.md"
-sourceRef: "df320aca2"
+sourceRef: "1f2b5bdc5"
 syncedAt: "2026-12-19"
 ---
 

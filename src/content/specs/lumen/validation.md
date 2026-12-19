@@ -10,7 +10,7 @@ order: 17
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/17-validation.md"
-sourceRef: "5b4cc78"
+sourceRef: "61476cc"
 syncedAt: "2026-12-19"
 ---
 
@@ -90,7 +90,7 @@ What replaced them is named in the tables below.
 | `auth.frame` | The `AUTH` payload is long enough for the sections it declares. |
 | `zdic.dict_size`, `zdic.single` | `ZDIC`, when present, is well formed: `dict_size` does not exceed 112 640 bytes and the chunk holds that many bytes, and no more than one non-null `ZDIC` chunk is present. The chunk ends where the dictionary ends: a writer MUST NOT append anything after it, and a reader MAY ignore bytes it finds there - slack inside a chunk is not a failure in either mode, because nothing is read from it. |
 | `presence.zdic`, `layr.dict_id_match`, `zdic.dict_id_match`, `layr.dict_id_absent` | A dictionary is present exactly when the `LAYR` frames use one: if any frame references a zstd dictionary (dictionary ID `!= 0`), exactly one `ZDIC` chunk is present and every frame that references a dictionary references *that* one; if no frame references a dictionary, no `ZDIC` chunk is present and every frame's dictionary ID is `0`. An encoder may compress one frame without the dictionary another frame uses, so a frame that reports none is not a mismatch - "the file carries a dictionary nothing uses" is this rule's own failure, reported as `presence.zdic`, and it is reported after the frames' half so a file that breaks both is named by the frames' rule. |
-| `lhas.frame`, `lhas.hash_algorithm`, `lhas.layer_count` | If `LHAS` chunk present, its payload is long enough for its header and hashes, `hash_algorithm` is `0x01`, and `layer_count` equals `HEAD.total_layers`. As with `ZDIC`, the chunk ends after the last leaf hash and trailing bytes are ignored rather than rejected. |
+| `lhas.frame`, `lhas.hash_algorithm`, `lhas.layer_count` | If `LHAS` chunk present, its payload is long enough for its header and hashes, `hash_algorithm` is `0x01`, `hash_size` is `32`, and `layer_count` equals `HEAD.total_layers`. As with `ZDIC`, the chunk ends after the last leaf hash and trailing bytes are ignored rather than rejected. |
 
 ### 11.2 Semantic Validation
 
@@ -105,8 +105,6 @@ What replaced them is named in the tables below.
 | `ltbl.sector_ids_ascending`, `ltbl.sector_id_unique` | Within a layer, `sector_id` ascends, and no two entries carry the same `sector_id`. |
 | `ltbl.first_entry_is_sector_zero` | A layer's first entry is sector 0's: its `sector_id` is `0`. |
 | `ltbl.first_layr_in_range` | Every `LTBL` entry's `first_layr` is a directory index whose chunk is a `LAYR` chunk. |
-| `ltbl.offset_within_chunk` | For every `LTBL` entry, `data_offset + data_size` is at most the decompressed length of the frame that `first_layr` names. |
-| `ltbl.slices_disjoint` | Two entries that name the same `LAYR` chunk do not describe overlapping byte ranges. |
 | `ltbl.first_lrov_in_range`, `ltbl.first_lrov_null` | `first_lrov` is `0` or a directory index whose chunk is an `LROV` chunk. `0` says that `(layer, sector)` has no overrides; what contradicts it is an `LROV` chunk no entry names whose payload no named chunk also carries - a set of overrides that can never be applied to anything, which is a `0` that lies. A chunk that no entry names but whose payload *is* carried by a named chunk contradicts nothing: those values are applied at the pairs that name their twin, so that file is the orphan case, not this one. |
 | `lrov.orphan` | Every `LROV` chunk is named by at least one entry: the entry that names a chunk is the only thing that places it, so a chunk no entry names holds overrides nothing applies. Two or more entries naming one chunk is legal - that is one delta covering all of them - and is not this check's failure. |
 
@@ -138,7 +136,7 @@ What replaced them is named in the tables below.
 | `meta.sector_material_index` | If `META.sectors[i].material_index` is present, `META.materials` exists, is non-empty and contains that index. |
 | `meta.cure_curve` | If `META.cure_curve` present, `dp_um > 0`, `ec_mj_cm2 > 0.0`, `e0_mj_cm2 >= 0.0`. |
 | `meta.temperature_range` | If `META.chamber_temperature_c` or `vat_temperature_c` present, values are in range `[0.0, 120.0]`. |
-| `printer.tilt_flag` | If `META.printer.uses_tilting_vat` or `PROF.printer.uses_tilting_vat` is present, it is a JSON boolean. |
+| `printer.tilt_flag` | `META.printer.uses_tilting_vat` and `PROF.printer.uses_tilting_vat`, when present, are JSON booleans; when `PROF.printer` is present, non-zero tilt values in `PROF.settings` require `PROF.printer.uses_tilting_vat` to be `true`. |
 | `meta.smart_kinematics` | If `META.smart_kinematics` is present, it is a JSON boolean. |
 
 **AUTH and LROV**
@@ -175,6 +173,8 @@ What replaced them is named in the tables below.
 | `extd.ext_type` | `EXTD` `ext_type` is four ASCII characters. |
 | `extd.flags` | `EXTD` reserved flag bits - 0-3, 5-7 and 25-31 - are 0 ([§4.12](/specs/lumen/scene-chunks#412-extd---extension-chunk)). |
 | `extd.critical` | Any `EXTD` chunk that a reader does not implement MUST NOT carry `critical = 1`: such a file is unprintable to that reader rather than printable with approximations ([§4.12](/specs/lumen/scene-chunks#412-extd---extension-chunk)). |
+| `extd.tilt_marker` | An `EXTD` chunk with `vendor_id = 0` and `ext_type = TILT` sets `critical = 1`, has `ext_version = 1`, carries an empty `ext_data`, and is stored unsealed and uncompressed; a file contains at most one such marker. A `TILT` type under another vendor ID is a vendor extension, not this marker ([§4.12](/specs/lumen/scene-chunks#412-extd---extension-chunk)). |
+| `extd.tilt_presence` | A file that performs a vat tilt cycle on any layer - through `META`, a sector override, bottom/transition interpolation, or an `LROV` override - contains exactly one ORA-standard `TILT` marker; a file that performs no tilt cycle contains none ([§4.12](/specs/lumen/scene-chunks#412-extd---extension-chunk)). |
 
 ### 11.3 Layer Data Validation (post-decompression)
 
@@ -185,7 +185,6 @@ What replaced them is named in the tables below.
 | `layr.content_size_present` | Before decompressing, a `LAYR` frame declares its content size. The descriptor does not carry the frame's output length, so a frame without one is rejected rather than allocated for ([§4.9](/specs/lumen/layer-data#49-layr---layer-data-chunk)). |
 | `frame.allocation_bound` | A frame MUST NOT be decompressed without a bound on what it may expand to. A `LAYR` frame's declared content size is at most what the chunk's slices justify - grayscale REE costs at most about 5 bytes per pixel plus framing per slice - and every other compressed chunk's frame is at most 4096 times its stored length, so a corrupt or hostile file cannot force an unbounded allocation. The non-`LAYR` bound is a guard rather than a property of the data: a legitimate `META`, `PROF`, `LROV` or `VOXL` payload of mostly one repeated byte can exceed it, which is why it is generous, and a file that trips it is refused rather than sized for. |
 | `layr.frame_decompressed_size` | Decompressing a `LAYR` frame succeeds and yields exactly the size the frame declares, and no more. |
-| `layr.dict_id_match`, `zdic.dict_id_match`, `layr.dict_id_absent` | A frame's zstd dictionary ID is either `0` (the frame is compressed without a dictionary) or equals `ZDIC.dict_id` when `ZDIC` is present; when `ZDIC` is absent, every frame's dictionary ID is `0` ([§4.8](/specs/lumen/layer-data#48-zdic---zstd-dictionary-chunk)). |
 | `ltbl.offset_within_chunk`, `ltbl.slices_disjoint` | For each `LTBL` entry: `data_offset + data_size` is within the decompressed output of the chunk `first_layr` names, and entries naming one chunk do not overlap. |
 
 **REE decoding**
@@ -194,9 +193,9 @@ What replaced them is named in the tables below.
 |-------|-------------|
 | `ree.varint` | All varints are well-formed: minimally encoded (no overlong forms), terminated within the containing buffer, at most 10 bytes outside a significance-plane array, and at most 4 bytes inside one - a continuation bit in plane 3 calls for a fifth plane that does not exist ([§5.2](/specs/lumen/layer-encoding#52-varint-encoding)). |
 | `ree.tag` | Layer encoding tag is in `{0x00, 0x01, 0x02, 0x03}`. Reject any layer with an unknown tag. |
-| `ree.split_positions` | Split-encoded layers (tag `0x02`): `aa_positions` values are strictly increasing and every position is `< total_pixels`, and `aa_values` holds exactly `aa_pixel_count` bytes. |
+| `ree.split_positions` | Split-encoded layers (tag `0x02`): `aa_pixel_count` does not exceed `total_pixels + 1`, `aa_positions` values are strictly increasing and every position is `< total_pixels`, and `aa_values` holds exactly `aa_pixel_count` bytes. |
 | `ree.attach_positions` | Attached-encoded layers (tag `0x03`): every escape position is strictly increasing, is `< total_pixels`, and lies strictly inside the core run it attaches to - its offset in that run is neither `0` nor the run's last pixel. |
-| `ree.attach_count` | Attached-encoded layers (tag `0x03`): `aa_pixel_count` equals the number of overlay pixels the attachment bits and the escapes describe, `escape_count` does not exceed it, and every stored overlay value is a byte. |
+| `ree.attach_count` | Attached-encoded layers (tag `0x03`): `aa_pixel_count` does not exceed `total_pixels + 1`, equals the number of overlay pixels the attachment bits and the escapes describe, and `escape_count` does not exceed it; every stored overlay value is a byte. |
 | `ree.attach_bits` *(strict)* | Attached-encoded layers (tag `0x03`): no attachment bit addresses a run at or past `run_count`, no run of one pixel sets both of its bits, and the bits past the last run are clear. |
 | `ree.attach_threshold` *(strict)* | Attached-encoded layers (tag `0x03`): every overlay value is neither `0x00` nor `0xFF` and thresholds (`v >= 128`) to the value of the core run it sits in. |
 | `ree.first_value` | For binary REE (tag `0x00`) and attached REE (tag `0x03`): `first_value` must be `0x00` or `0xFF`. |
@@ -206,8 +205,8 @@ What replaced them is named in the tables below.
 
 | Check | Requirement |
 |-------|-------------|
-| `ree.planes` *(strict)* | Significance planes ([§5.3.1](/specs/lumen/layer-encoding#531-significance-planes)): a stream's four plane lengths describe planes that are prefix-closed - a non-empty plane may not follow an empty one. |
-| `ree.data_size`, `ree.no_trailing_bytes` | A slice's stored bytes and its `data_size` agree: the stream at `data_offset` consumes exactly `data_size` bytes with nothing left over (including no unconsumed plane bytes), and a slice with `data_size == 0` carries no stream at all - it is an all-black `(layer, sector)` ([§5.7](/specs/lumen/layer-encoding#57-canonical-encoding)). |
+| `ree.planes` *(strict)* | Significance planes ([§5.3.1](/specs/lumen/layer-encoding#531-significance-planes)): a stream's four plane lengths describe planes that are prefix-closed - a non-empty plane may not follow an empty one - and every byte of those planes belongs to a varint. |
+| `ree.data_size`, `ree.no_trailing_bytes` | A slice's stored bytes and its `data_size` agree: the stream at `data_offset` consumes exactly `data_size` bytes with nothing left over, and a slice with `data_size == 0` carries no stream at all - it is an all-black `(layer, sector)` ([§5.7](/specs/lumen/layer-encoding#57-canonical-encoding)). |
 | `ree.no_run_count_zero` *(strict)* | A slice MUST NOT use the non-canonical `run_count == 0` form; an all-black slice is stored with `data_size == 0` and no bytes ([§5.3](/specs/lumen/layer-encoding#53-binary-ree-no-anti-aliasing)). |
 | `ree.run_lengths` *(strict)* | Binary REE (tag `0x00`): every stored run length is `>= 1`, the implicit final run length is `>= 1`, and the lengths sum to exactly `total_pixels`. |
 | `ree.grayscale_runs` *(strict)* | Grayscale REE (tag `0x01`): every run length is `>= 1` and no two adjacent runs carry the same value. |

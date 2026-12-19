@@ -10,7 +10,7 @@ order: 5
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/05-meta.md"
-sourceRef: "5b4cc78"
+sourceRef: "61476cc"
 syncedAt: "2026-12-19"
 ---
 
@@ -18,7 +18,7 @@ syncedAt: "2026-12-19"
 
 ## 4.2 META - Metadata Chunk
 
-**Type tag:** `META` (`0x4D 0x45 0x54 0x41`). Required.
+**Type tag:** `META` (`0x4D 0x45 0x54 0x41`). Required. Exactly one per file.
 
 **Flags:** zstd-compressed. Encrypted if `AUTH` present.
 
@@ -138,7 +138,7 @@ Human-readable print parameters as a single JSON object.
     "manufacturer": "Open Resin Alliance",
     "firmware_version": "2.1.0",
     "serial": "",
-    "uses_tilting_vat": false
+    "uses_tilting_vat": true
   },
 
   // Format-wide opt-in for closed-loop sensor adaptation; false = execute verbatim
@@ -232,6 +232,13 @@ lift and retract:
   zero, requests no tilt and is printable by any conforming reader. The lift and retract
   fields remain required, because they describe the Z-axis travel a tilting-vat printer may
   still use.
+- A file that performs a tilt cycle on any layer MUST carry exactly one ORA-standard
+  `TILT` marker extension (`EXTD` with `vendor_id = 0`, `ext_type = TILT`, `critical = 1`,
+  `ext_version = 1`, empty `ext_data`) so a pre-v1.1 reader refuses the file instead of
+  skipping the tilt fields and printing straight lift; a file that performs no tilt cycle
+  MUST NOT carry it (`extd.tilt_marker`, `extd.tilt_presence`,
+  [§11.2](/specs/lumen/validation#112-semantic-validation), [§4.12](/specs/lumen/scene-chunks#412-extd---extension-chunk)).
+  The marker is a refusal guard and carries no parameters of its own.
 
 **Layer motion order.** A layer or sector cycle runs in this fixed order:
 
@@ -271,7 +278,7 @@ it.
 1. Start with META's values as defaults for all layers. For a sector `>= 1`, its entry in `META.sectors` replaces META's value for every field it carries, so a sector resolves field by field; a sector with no entry, sector 0 included, resolves from META alone.
 2. Apply bottom/transition blending over the ranges that sector resolves with: layers in its bottom range use bottom-prefixed values; layers in its transition range interpolate between bottom and normal values ([§8](/specs/lumen/layer-timing#8-per-layer-settings-model) defines the formula and which fields participate).
 3. If the `(layer, sector)` pair's layer table entry carries a non-zero `first_lrov`, apply the fields that `LROV` chunk holds ([§4.5](/specs/lumen/print-control#45-lrov---layer-override-chunk)).
-4. **Absent fields.** A field that META does not carry, that the sector's `META.sectors` entry does not supply for the sector and that the pair's `LROV` chunk does not override, resolves to `0` for a distance, speed, duration or tilt amount - a segment, tilt or pause that is not performed - and to `255` for `light_pwm`. Absent does not mean "whatever the implementation usually does": two readers must resolve the same file to the same numbers, so an encoder that leaves a field out is asking for zero. The one exception is a `bottom_*` field of an interpolatable value: an absent one is not zero but the value its normal counterpart resolves to, because the bottom and transition ranges blend the two forms of one quantity and an encoder that writes no burn-in motion is asking for the same motion as the rest of the print ([§8](/specs/lumen/layer-timing#8-per-layer-settings-model) step 2). So an absent `bottom_lift_slow_distance_um` equals the resolved `lift_slow_distance_um` - not `0`, which would print the bottom layers with no peel at all - while an absent `lift_slow_distance_um` itself is `0`, because nothing else can supply it. A field with no meaning to zero is not in this class, and is absent rather than zero when META does not carry it: `chamber_temperature_c` and `vat_temperature_c` are targets the printer uses or does not, and the `cure_curve` is either present or not.
+4. **Absent fields.** A field that META does not carry, that the sector's `META.sectors` entry does not supply for the sector and that the pair's `LROV` chunk does not override, resolves to `0` for a distance, speed, duration or tilt amount - a segment, tilt or pause that is not performed - and to `255` for `light_pwm`. Absent does not mean "whatever the implementation usually does": two readers must resolve the same file to the same numbers, so an encoder that leaves a field out is asking for zero. The one exception is a `bottom_*` field that has a normal counterpart: an absent one is not zero but the value its normal counterpart resolves to - for the interpolatable fields because the bottom and transition ranges blend the two forms of one quantity, and for `bottom_light_pwm` because the lamp does not go dark merely because the bottom variant was omitted. The layer counts have no bottom-prefixed counterpart (`bottom_layer_count` names the count itself) and are required in every base that resolves them. So an absent `bottom_lift_slow_distance_um` equals the resolved `lift_slow_distance_um` - not `0`, which would print the bottom layers with no peel at all - while an absent `lift_slow_distance_um` itself is `0`, because nothing else can supply it. A field with no meaning to zero is not in this class, and is absent rather than zero when META does not carry it: `chamber_temperature_c` and `vat_temperature_c` are targets the printer uses or does not, and the `cure_curve` is either present or not.
 
 See [§8](/specs/lumen/layer-timing#8-per-layer-settings-model) for the complete layer timing pipeline.
 

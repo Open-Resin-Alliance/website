@@ -10,7 +10,7 @@ order: 7
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/07-chunk-auth.md"
-sourceRef: "5b4cc78"
+sourceRef: "61476cc"
 syncedAt: "2026-12-19"
 ---
 
@@ -22,8 +22,9 @@ syncedAt: "2026-12-19"
 
 **Flags:** uncompressed, unencrypted.
 
-Present only when the `ENCRYPTED` flag is set in the file header. Carries the
-metadata needed to derive or unwrap the session key.
+Present only when the `ENCRYPTED` flag is set in the file header: a file carries exactly one
+`AUTH` chunk when encrypted and none otherwise. Carries the metadata needed to derive or
+unwrap the session key.
 
 | Offset | Size | Type | Field | Description |
 |--------|------|------|-------|-------------|

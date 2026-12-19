@@ -10,7 +10,7 @@ order: 21
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/21-appendix-c-references.md"
-sourceRef: "5b4cc78"
+sourceRef: "61476cc"
 syncedAt: "2026-12-19"
 ---
 
