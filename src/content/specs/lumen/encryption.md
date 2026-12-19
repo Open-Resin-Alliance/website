@@ -2,15 +2,15 @@
 spec: "lumen"
 title: "Encryption model"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.0, published 2026-09-19"
-maturity: "published"
+status: "v1.1, draft 2026-12-19"
+maturity: "draft"
 license: "MIT"
 shortName: "LUMEN"
 order: 15
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/15-encryption.md"
-sourceRef: "v1.0"
+sourceRef: "5b4cc78"
 syncedAt: "2026-12-19"
 ---
 
@@ -62,7 +62,7 @@ for the platform it runs on.
 When chunk flags bit 4 (`ENCRYPTED`) is set, each **encrypted unit** in the chunk
 payload is sealed independently:
 
-```
+```rust
 nonce        : [u8; 12]     - Random, unique per unit.
 ciphertext   : [u8; N]      - Encrypted payload bytes.
 tag          : [u8; 16]     - AEAD authentication tag.

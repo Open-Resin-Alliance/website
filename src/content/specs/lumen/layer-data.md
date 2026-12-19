@@ -2,15 +2,15 @@
 spec: "lumen"
 title: "Layer data chunks"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.0, published 2026-09-19"
-maturity: "published"
+status: "v1.1, draft 2026-12-19"
+maturity: "draft"
 license: "MIT"
 shortName: "LUMEN"
 order: 9
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/09-layer-data.md"
-sourceRef: "v1.0"
+sourceRef: "5b4cc78"
 syncedAt: "2026-12-19"
 ---
 
@@ -150,7 +150,7 @@ sector a chunk belongs to is stated by the layer table entries that name it, not
 chunk. The chunk carries exactly one zstd frame over the concatenation of that group's layer
 data for that sector, layers in ascending order:
 
-```
+```text
 [layer_a_data] [layer_{a+1}_data] ... [layer_b_data]
 ```
 
@@ -161,7 +161,7 @@ sector that is absent from a layer contributes no bytes to the frame, and its en
 
 **Payload layout:**
 
-```
+```rust
 layr_version : u32   - Layout version. 1 for this spec.
 frame        : [u8]  - One zstd frame over the concatenation described above.
 ```
@@ -197,7 +197,7 @@ frame per layer also conforms.
 **Per-layer data format.** Every `(layer, sector)` slice begins with a 1-byte encoding tag,
 followed by the encoded mask data:
 
-```
+```rust
 tag          : u8         - Encoding tag. See the encoding tag table in [§5](/specs/lumen/layer-encoding#5-layer-mask-encoding).
 mask_data    : [u8]       - REE stream in the format specified by the tag.
 ```

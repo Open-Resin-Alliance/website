@@ -2,15 +2,15 @@
 spec: "lumen"
 title: "Chunk types"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.0, published 2026-09-19"
-maturity: "published"
+status: "v1.1, draft 2026-12-19"
+maturity: "draft"
 license: "MIT"
 shortName: "LUMEN"
 order: 3
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/03-chunks.md"
-sourceRef: "v1.0"
+sourceRef: "5b4cc78"
 syncedAt: "2026-12-19"
 ---
 
@@ -25,7 +25,7 @@ the file's capabilities at a glance; detailed binary layouts follow.
 | Tag | Name | Required | Reader support | Encrypted | Purpose |
 |-----|------|----------|----------------|-----------|---------|
 | `HEAD` | Header | <span class="mark mark--yes" aria-hidden="true">✓</span><span class="visually-hidden">Yes</span> | Required | <span class="mark mark--no" aria-hidden="true">✗</span><span class="visually-hidden">No</span> | Display dimensions, layer count, encoder identity |
-| `META` | Metadata | <span class="mark mark--yes" aria-hidden="true">✓</span><span class="visually-hidden">Yes</span> | Required | <span class="mark mark--yes" aria-hidden="true">✓</span><span class="visually-hidden">Yes</span> | Print parameters as JSON (exposure, lift, motion) |
+| `META` | Metadata | <span class="mark mark--yes" aria-hidden="true">✓</span><span class="visually-hidden">Yes</span> | Required | <span class="mark mark--yes" aria-hidden="true">✓</span><span class="visually-hidden">Yes</span> | Print parameters as JSON (exposure, lift, vat tilt, waits, motion) |
 | `PROF` | Print Profile | <span class="mark mark--no" aria-hidden="true">✗</span><span class="visually-hidden">No</span> | Optional | <span class="mark mark--yes" aria-hidden="true">✓</span><span class="visually-hidden">Yes</span> | Named, versioned, reusable profile for Odyssey import |
 | `AUTH` | Authentication | <span class="mark mark--no" aria-hidden="true">✗</span><span class="visually-hidden">No</span> | Required when the file is encrypted | <span class="mark mark--no" aria-hidden="true">✗</span><span class="visually-hidden">No</span> | Encryption metadata, key wrapping, machine binding |
 | `LROV` | Layer Override | <span class="mark mark--no" aria-hidden="true">✗</span><span class="visually-hidden">No</span> | **Required** - refuse a file you cannot honor ([§4.5](/specs/lumen/print-control#45-lrov---layer-override-chunk)) | <span class="mark mark--yes" aria-hidden="true">✓</span><span class="visually-hidden">Yes</span> | Timing overrides for one `(layer, sector)` pair |

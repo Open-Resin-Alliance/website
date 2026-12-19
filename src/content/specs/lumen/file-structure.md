@@ -2,15 +2,15 @@
 spec: "lumen"
 title: "File structure"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.0, published 2026-09-19"
-maturity: "published"
+status: "v1.1, draft 2026-12-19"
+maturity: "draft"
 license: "MIT"
 shortName: "LUMEN"
 order: 2
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/02-file-structure.md"
-sourceRef: "v1.0"
+sourceRef: "5b4cc78"
 syncedAt: "2026-12-19"
 ---
 
@@ -22,7 +22,7 @@ A `.lumen` file is a chunk-based binary container with the directory placed at t
 **end** of the file (like ZIP's central directory). This enables streaming writers to
 append chunks in a single pass without knowing the final layout upfront.
 
-```
+```text
 +-------------------+
 | File Header       |  32 bytes, fixed
 +-------------------+

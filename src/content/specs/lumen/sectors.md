@@ -2,15 +2,15 @@
 spec: "lumen"
 title: "Multi-material sectors"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.0, published 2026-09-19"
-maturity: "published"
+status: "v1.1, draft 2026-12-19"
+maturity: "draft"
 license: "MIT"
 shortName: "LUMEN"
 order: 13
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/13-sectors.md"
-sourceRef: "v1.0"
+sourceRef: "5b4cc78"
 syncedAt: "2026-12-19"
 ---
 
@@ -47,7 +47,7 @@ Use cases:
 **Print sequence within a layer.** A layer that carries more than one sector is exposed
 one sector at a time, in ascending `sector_id`, and each sector performs its own resolved
 cure-and-move cycle: it exposes its mask for its own exposure time, at its own PWM, and then
-runs its own lift, retract and pause profile from
+runs its own lift, retract, vat-tilt (when requested) and pause profile from
 [§8](/specs/lumen/layer-timing#8-per-layer-settings-model) before the next sector begins. The
 platform returns to the same layer height for each of them - the layer's Z is one fact, its
 exposures are several - so a two-resin layer is two complete cycles at one Z, not two layers.

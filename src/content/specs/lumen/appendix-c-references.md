@@ -2,15 +2,15 @@
 spec: "lumen"
 title: "References"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.0, published 2026-09-19"
-maturity: "published"
+status: "v1.1, draft 2026-12-19"
+maturity: "draft"
 license: "MIT"
 shortName: "LUMEN"
 order: 21
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/21-appendix-c-references.md"
-sourceRef: "v1.0"
+sourceRef: "5b4cc78"
 syncedAt: "2026-12-19"
 ---
 
@@ -38,7 +38,7 @@ syncedAt: "2026-12-19"
 | Reference | Topic |
 |-----------|-------|
 | [`DragonFruit/docs/dev/voxl-format-spec.md`](/specs/voxl) | VOXL native scene container specification (embedded via VOXL chunk, [§4.11](/specs/lumen/scene-chunks#411-voxl---embedded-scene-chunk)) |
-| [`test-vectors/`](../test-vectors/) | Conformance corpus: byte-exact vectors and an independent validator ([§11.6](/specs/lumen/validation#116-conformance-corpus)) |
+| [`test-vectors/`](https://github.com/Open-Resin-Alliance/LumenFormat/tree/main/test-vectors) | Conformance corpus: byte-exact vectors and an independent validator ([§11.6](/specs/lumen/validation#116-conformance-corpus)) |
 | [`rust/dragonfruit-slicing-engine/src/encoders/mod.rs`](https://github.com/Open-Resin-Alliance/DragonFruit/blob/main/rust/dragonfruit-slicing-engine/src/encoders/mod.rs) | `FormatEncoder` and `RleStreamEncoder` trait contracts |
 | [`rust/dragonfruit-slicing-engine/docs/ARCHITECTURE.md`](https://github.com/Open-Resin-Alliance/DragonFruit/blob/main/rust/dragonfruit-slicing-engine/docs/ARCHITECTURE.md) | Slicing engine architecture overview |
 | [`rust/dragonfruit-slicing-engine/src/rle.rs`](https://github.com/Open-Resin-Alliance/DragonFruit/blob/main/rust/dragonfruit-slicing-engine/src/rle.rs) | Core RLE types consumed by the LUMEN REE encoder |
@@ -47,7 +47,8 @@ syncedAt: "2026-12-19"
 
 | Reference | Topic |
 |-----------|-------|
-| [UVTools](https://github.com/sn4k3/UVTools) | ChiTuBox binary format (community reverse-engineering) |
+| [UVTools](https://github.com/sn4k3/UVTools) | Community reverse-engineering of the formats compared in [§12](/specs/lumen/comparison#12-comparison-with-existing-formats) |
+| [UVTools format implementations](https://github.com/sn4k3/UVtools/tree/master/UVtools.Core/FileFormats) | `ChituboxFile`, `CTBEncryptedFile`, `GooFile`, `GooV5File`, `AnycubicZipFile`, `NanoDLPFile` - the source for §12's competitor columns |
 | [GOO file format](https://github.com/elegooofficial/GOO) | Elegoo binary format |
 | [NanoDLP format](https://docs.nano3dtech.com/manual/format/) | NanoDLP ZIP-based format |
-| [ZIP APPNOTE](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT) | ZIP archive format (used by AFZ, NanoDLP; referenced for LUMEN's chunk-directory-at-end design) |
+| [ZIP APPNOTE](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT) | ZIP archive format (used by Anycubic ZIP and NanoDLP; referenced for LUMEN's chunk-directory-at-end design) |

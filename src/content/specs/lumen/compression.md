@@ -2,15 +2,15 @@
 spec: "lumen"
 title: "Compression strategy"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.0, published 2026-09-19"
-maturity: "published"
+status: "v1.1, draft 2026-12-19"
+maturity: "draft"
 license: "MIT"
 shortName: "LUMEN"
 order: 12
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/12-compression.md"
-sourceRef: "v1.0"
+sourceRef: "5b4cc78"
 syncedAt: "2026-12-19"
 ---
 
@@ -76,8 +76,9 @@ trained across the print generalizes to the entire print. If dictionary training
 with standard zstd, without a dictionary.
 
 Because a sector's frames may be compressed independently, one dictionary trained once for
-the print serves them all: every frame in the file agrees with `ZDIC.dict_id`, whatever
-sector or layer group it carries.
+the print serves them all: every frame that uses the dictionary reports `ZDIC.dict_id`,
+whatever sector or layer group it carries. A frame may instead be compressed without the
+dictionary and report dictionary ID `0` ([§4.8](/specs/lumen/layer-data#48-zdic---zstd-dictionary-chunk)).
 
 **Why frames instead of one frame per sector.** One frame over all of a sector's layers
 would compress marginally better, but a zstd frame cannot be decompressed partially. That
