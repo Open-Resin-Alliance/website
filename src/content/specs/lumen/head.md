@@ -2,23 +2,23 @@
 spec: "lumen"
 title: "File header chunk"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.1, draft 2026-12-19"
-maturity: "draft"
+status: "v1.0, published 2026-09-19"
+maturity: "published"
 license: "MIT"
 shortName: "LUMEN"
 order: 4
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/04-head.md"
-sourceRef: "61476cc"
-syncedAt: "2026-12-19"
+sourceRef: "v1.0"
+syncedAt: "2026-12-20"
 ---
 
 <!-- Part of the LUMEN Format Specification. Section numbers (`§3.1`) are stable anchors across the parts. -->
 
-## 4.1 HEAD - File Header Chunk
+### 4.1 HEAD - File Header Chunk
 
-**Type tag:** `HEAD` (`0x48 0x45 0x41 0x44`). Required. Exactly one per file, and must be the first chunk.
+**Type tag:** `HEAD` (`0x48 0x45 0x41 0x44`). Required. Must be the first chunk.
 
 **Flags:** uncompressed, unencrypted.
 

@@ -2,21 +2,21 @@
 spec: "lumen"
 title: "Print profile chunk"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.1, draft 2026-12-19"
-maturity: "draft"
+status: "v1.0, published 2026-09-19"
+maturity: "published"
 license: "MIT"
 shortName: "LUMEN"
 order: 6
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/06-prof.md"
-sourceRef: "61476cc"
-syncedAt: "2026-12-19"
+sourceRef: "v1.0"
+syncedAt: "2026-12-20"
 ---
 
 <!-- Part of the LUMEN Format Specification. Section numbers (`§3.1`) are stable anchors across the parts. -->
 
-## 4.3 PROF - Print Profile Chunk
+### 4.3 PROF - Print Profile Chunk
 
 **Type tag:** `PROF` (`0x50 0x52 0x4F 0x46`). Optional.
 
@@ -32,8 +32,8 @@ When a LUMEN-capable printer receives a file with a `PROF` chunk, it may:
 - Import the PROF profile into its local profile store for future use.
 - Apply a printer-side override profile instead of either.
 
-A file carries at most one `PROF` chunk; a second `PROF` chunk is invalid and is rejected
-under `presence.prof` ([§11](/specs/lumen/validation#11-reader-validation-requirements)).
+A file carries at most one `PROF` chunk; if more than one is present, readers use the
+first.
 
 **PROF JSON schema:**
 
@@ -67,7 +67,6 @@ under `presence.prof` ([§11](/specs/lumen/validation#11-reader-validation-requi
   "printer": {
     "name": "Ares 12K",
     "manufacturer": "Open Resin Alliance",
-    "uses_tilting_vat": true,
     "display_width_px": 11520,
     "display_height_px": 6480,
     "pixel_size_um": 19,
@@ -94,14 +93,6 @@ under `presence.prof` ([§11](/specs/lumen/validation#11-reader-validation-requi
     "lift_fast_speed_um_min": 180000,
     "retract_slow_distance_um": 3000,
     "retract_slow_speed_um_min": 180000,
-
-    // Vat tilting (optional; same fields and units as META)
-    "tilt_down_speed_deg_min": 300,
-    "tilt_up_speed_deg_min": 600,
-    "tilt_amount_pct": 100,
-    "bottom_tilt_down_speed_deg_min": 150,
-    "bottom_tilt_up_speed_deg_min": 300,
-    "bottom_tilt_amount_pct": 100,
 
     "bottom_lift_slow_distance_um": 6000,
     "bottom_lift_slow_speed_um_min": 50000,
@@ -181,9 +172,5 @@ under `presence.prof` ([§11](/specs/lumen/validation#11-reader-validation-requi
 - When both META and PROF are present, META is authoritative for this print job.
   PROF is the reusable template that MAY have been used to produce META, but
   META may diverge (e.g., if the user tweaked exposure for this specific print).
-- `smart_kinematics` is a META-level, file-wide opt-in and is not part of `PROF.settings`.
-  `PROF.printer.uses_tilting_vat` describes the mechanism of the printer the profile targets;
-  when a profile carries a printer definition and non-zero tilt values in its `settings`,
-  it is `true`.
 - `extra` carries vendor-specific profile metadata (e.g., DragonFruit's internal
   profile store serialization format).

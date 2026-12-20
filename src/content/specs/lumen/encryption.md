@@ -2,16 +2,16 @@
 spec: "lumen"
 title: "Encryption model"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.1, draft 2026-12-19"
-maturity: "draft"
+status: "v1.0, published 2026-09-19"
+maturity: "published"
 license: "MIT"
 shortName: "LUMEN"
 order: 15
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/15-encryption.md"
-sourceRef: "61476cc"
-syncedAt: "2026-12-19"
+sourceRef: "v1.0"
+syncedAt: "2026-12-20"
 ---
 
 <!-- Part of the LUMEN Format Specification. Section numbers (`§3.1`) are stable anchors across the parts. -->
@@ -29,8 +29,7 @@ syncedAt: "2026-12-19"
   frames, `ZDIC`, `META`, `PROF`, `LROV`, `VOXL` - MUST be sealed whenever `AUTH` is present;
   v1 has no partial-encryption mode, so the chunk-level `ENCRYPTED` flag is set on every one
   of them. `PREV` and `EXTD` are the two that may go either way: a file may carry them sealed
-  or in the clear, and a reader that skips them never needs the key - except the ORA `TILT`
-  marker, which MUST be clear ([§4.12](/specs/lumen/scene-chunks#412-extd---extension-chunk)). `LHAS` stays plaintext
+  or in the clear, and a reader that skips them never needs the key. `LHAS` stays plaintext
   although its hashes derive from layer content, because it is the one content-derived
   structure a reader is expected to use *before* it has a key - a verification pass checks the
   tree and reports what is intact without decrypting anything - so a sealed `LHAS` is a
@@ -63,7 +62,7 @@ for the platform it runs on.
 When chunk flags bit 4 (`ENCRYPTED`) is set, each **encrypted unit** in the chunk
 payload is sealed independently:
 
-```rust
+```
 nonce        : [u8; 12]     - Random, unique per unit.
 ciphertext   : [u8; N]      - Encrypted payload bytes.
 tag          : [u8; 16]     - AEAD authentication tag.
@@ -95,8 +94,8 @@ For `LAYR`, the 4-byte version field stays plaintext and the frame that follows 
 sealed unit ([§4.9](/specs/lumen/layer-data#49-layr---layer-data-chunk)). One frame is one unit,
 decrypted whole, and no sealed unit spans two frames, so the version can be read before the
 key is used without a decompression pass. The container's `size_compressed` includes the
-4-byte version field and the 28-byte AEAD overhead, while `size_uncompressed` excludes the
-overhead; the frame's stored length is `size_compressed - 32`.
+28-byte overhead and `size_uncompressed` does not, so the frame's stored length is
+`size_compressed - 32`.
 
 ### 9.4 Session Key Lifecycle
 

@@ -2,16 +2,16 @@
 spec: "lumen"
 title: "Scene and extension chunks"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.1, draft 2026-12-19"
-maturity: "draft"
+status: "v1.0, published 2026-09-19"
+maturity: "published"
 license: "MIT"
 shortName: "LUMEN"
 order: 10
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/10-scene-chunks.md"
-sourceRef: "61476cc"
-syncedAt: "2026-12-19"
+sourceRef: "v1.0"
+syncedAt: "2026-12-20"
 ---
 
 <!-- Part of the LUMEN Format Specification. Section numbers (`§3.1`) are stable anchors across the parts. -->
@@ -54,8 +54,8 @@ and a print reader that skips the chunk entirely is conforming.
 **Design notes:**
 - The VOXL chunk is optional. A `.lumen` file without it is still a valid
   printable file - it just cannot be re-edited (the source scene is missing).
-- At most one `VOXL` chunk may be present. A second `VOXL` chunk is invalid and is
-  rejected under `presence.voxl` ([§11](/specs/lumen/validation#11-reader-validation-requirements)).
+- Only one `VOXL` chunk should be present. If multiple are present, readers
+  should use the first one.
 - The VOXL payload is zstd-compressed for storage efficiency. VOXL V2 already
   uses zlib internally; recompressing the whole file with zstd is expected to
   yield additional size reduction.
@@ -97,12 +97,11 @@ Vendor or future-standard extension data.
 
 Readers skip `EXTD` chunks they do not implement, unless `critical` is set, in which
 case they MUST refuse the file ([§11.2](/specs/lumen/validation#112-semantic-validation)). An
-extension with `vendor_id = 0` and one of the type codes below is still unimplemented until
-a reader implements its semantics; reserving a code is not the same as defining the
-payload. This revision defines `TILT` as an empty critical marker; a reader conforming to
-this revision implements it, while the remaining ORA types are reserved.
+extension with `vendor_id = 0` and one of the reserved type codes below is still
+unimplemented until a reader implements its semantics; reserving the code is not the
+same as defining the payload.
 
-**ORA-standard extension types (`vendor_id = 0`):**
+**Reserved ORA-standard extension types (`vendor_id = 0`):**
 
 | `ext_type` | Name | Purpose |
 |------------|------|---------|
@@ -110,32 +109,19 @@ this revision implements it, while the remaining ORA types are reserved.
 | `VLYR` | Variable Layers | Per-layer height values. Reserved for a future core mechanism; not usable in v1 ([§5.8](/specs/lumen/layer-encoding#58-resin-working-curve-experimental)). |
 | `CMLT` | Compression ML | Training metadata for the `ZDIC` dictionary (corpus size, training parameters). |
 | `CMAP` | Color Map | Per-sector color channel mapping for multi-color printing. |
-| `TILT` | Vat Tilt Marker | Critical marker required when a file requests a vat tilt cycle; empty payload. |
-
-**ORA standard `TILT` marker.** A file that performs a vat tilt cycle on any layer
-([§4.2](/specs/lumen/meta#42-meta---metadata-chunk)) MUST carry exactly one `EXTD` chunk with
-`vendor_id = 0`, `ext_type = TILT`, `critical = 1`, `ext_version = 1`, and an empty
-`ext_data` (the 8-byte fixed frame only). A file that performs no tilt cycle MUST NOT carry a
-`TILT` marker. The marker is a refusal guard, not a parameter carrier: all tilt amounts and
-speeds come from `META` and `LROV`. A reader conforming to this revision implements `TILT`
-by validating and accepting the empty marker; a reader that predates this revision does not
-implement it, sees `critical = 1`, and refuses the file instead of skipping the tilt fields
-and printing with straight lift. The marker MUST be stored unsealed and uncompressed
-(`ENCRYPTED` clear, `size_compressed == 0`) so every reader can recognize it without a
-key; `EXTD` generally may be sealed under `AUTH`, but this marker may not.
 
 ### 4.12.1 Vendor ID Registry
 
-`vendor_id` is a 16-bit namespace the Alliance assigns, and the tables below are the
-register of it. It is a **label, not a dispatch mechanism**: a reader acts on the `critical`
-bit and on the `ext_type` it finds, and never needs these tables to read a file - an
-extension is implemented or it is not, and the tables only settle who owns a number.
+`vendor_id` is a 16-bit namespace the Alliance assigns, and this table is the register of it.
+It is a **label, not a dispatch mechanism**: a reader acts on the `critical` bit and on the
+`ext_type` it finds, and never needs this list to read a file - an extension is implemented or
+it is not, and the list only settles who owns a number.
 
 **One ID per vendor, not per product.** A vendor's extensions are told apart by `ext_type`,
 which is that vendor's own namespace: `SIGN` under `0x0000` and `SIGN` under a vendor's ID are
 two different extensions, and a vendor allocates its type codes however it likes, in its own
-documentation. So a manufacturer with several printer lines - Concepts 3D Systems Inc. and
-its Athena printers, say - registers once and distinguishes its extensions by type.
+documentation. So a manufacturer with several printer lines - Concepts 3D and its Athena
+printers, say - registers once and distinguishes its extensions by type.
 
 **Assignment.** An ID is requested from the Alliance (an issue on this repository), assigned
 once, and never reassigned, not even when a vendor stops using one: a file written years ago
@@ -151,19 +137,11 @@ bytes are `43 33` - which is what lets an unfamiliar extension be identified in 
 opening this document. IDs that need no mnemonic, or whose two characters are taken, are
 assigned in the ordinary way; only the vendor's own registration fixes which it is.
 
-**Reserved IDs**
-
 | `vendor_id` | Bytes | Vendor | Notes |
 |-------------|-------|--------|-------|
 | `0x0000` | - | ORA standard | Reserved for the standard extension types above; never assigned to a vendor. |
-| `0xFFFF` | - | ORA testing | Official testing ID; may be used internally for testing when no vendor ID has been assigned. |
-
-**Vendor-assigned IDs**
-
-| `vendor_id` | Bytes | Vendor | Notes |
-|-------------|-------|--------|-------|
-| `0x3343` | `C3` | Concepts 3D Systems Inc. | Athena printers. Extension types are its own. |
-| `0x5250` | `PR` | Prusa Research a.s. | Original Prusa printers. Extension types are Prusa Research's own. |
+| `0x3343` | `C3` | Concepts 3D | Athena printers. Extension types are Concepts 3D's own. |
+| `0xFFFF` | - | - | Reserved: not assigned, and a reader treats it as any other vendor it does not know. |
 
 An ID that is not listed here is not an error and not a defect in the file: it belongs to a
 vendor that registered after this revision was published, or to one that did not register at

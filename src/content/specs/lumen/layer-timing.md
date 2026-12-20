@@ -2,16 +2,16 @@
 spec: "lumen"
 title: "Per-layer settings"
 description: "The chunked, zstd-compressed print format for resin printers: layer data as REE streams in independently compressed blocks, JSON metadata in typed chunks, and optional authenticated encryption."
-status: "v1.1, draft 2026-12-19"
-maturity: "draft"
+status: "v1.0, published 2026-09-19"
+maturity: "published"
 license: "MIT"
 shortName: "LUMEN"
 order: 14
 isIndex: false
 sourceRepo: "LumenFormat"
 sourcePath: "spec/14-layer-timing.md"
-sourceRef: "61476cc"
-syncedAt: "2026-12-19"
+sourceRef: "v1.0"
+syncedAt: "2026-12-20"
 ---
 
 <!-- Part of the LUMEN Format Specification. Section numbers (`§3.1`) are stable anchors across the parts. -->
@@ -30,16 +30,11 @@ blended over the ranges its own sector supplies.
    bottom-prefixed values verbatim. For a layer `i` in the transition range
    `bottom_layer_count .. bottom_layer_count+transition_layer_count-1`, let
 
-   $$
-   \begin{aligned}
-   N &= \text{transition\_layer\_count} + 1 \\
-   k &= i - \text{bottom\_layer\_count} + 1
-        \qquad (1 \le k \le \text{transition\_layer\_count}) \\
-   \text{value} &= \operatorname{round}\!\left(
-     \frac{\text{bottom\_value}\cdot(N - k) + \text{normal\_value}\cdot k}{N}
-   \right)
-   \end{aligned}
-   $$
+   ```
+   N = transition_layer_count + 1
+   k = i - bottom_layer_count + 1        (1 <= k <= transition_layer_count)
+   value = round((bottom_value × (N − k) + normal_value × k) / N)
+   ```
 
    and set each **interpolatable** value to the result. The arithmetic is exact integer
    arithmetic end to end and `round` rounds half away from zero: a remainder of exactly
@@ -59,16 +54,16 @@ blended over the ranges its own sector supplies.
    ([§4.2](/specs/lumen/meta#42-meta---metadata-chunk)). A reader MUST NOT resolve
    the ranges once from META and apply them to every sector.
 
-   Interpolatable values are exposure times, lift/retract distances and speeds, vat tilt
-   speeds and amounts, and wait times. A `bottom_*` field with a normal counterpart that is
-   absent equals that counterpart: an interpolatable field's blend becomes a no-op, and
-   `bottom_light_pwm` stays at `light_pwm`. An absence is never read as zero, because a zero
+   Interpolatable values are exposure times, lift/retract distances and speeds, and wait
+   times. A `bottom_*` value that is absent equals its normal counterpart, which makes
+   that field's interpolation a no-op - an absence is never read as zero, because a zero
    `bottom_lift_slow_distance_um` is a burn-in layer with no peel, a different print from
    one that lifts like the rest of them ([§4.2](/specs/lumen/meta#42-meta---metadata-chunk)
-   step 4). The values that do **not** interpolate are PWM and the layer counts:
-   `light_pwm`/`bottom_light_pwm` switch to the normal value at the first non-bottom layer,
-   and `bottom_layer_count` and `transition_layer_count` are taken verbatim from the base
-   the sector resolves - META's, or a `META.sectors` entry's where it carries them.
+   step 4). The values that do **not** interpolate are PWM and
+   the layer counts: `light_pwm`/`bottom_light_pwm` switch to the normal value at the
+   first non-bottom layer, and `bottom_layer_count` and `transition_layer_count` are
+   taken verbatim from the base the sector resolves - META's, or a `META.sectors` entry's
+   where it carries them.
 3. **LROV overrides:** the pair's layer table entry names its `LROV` chunk, or `0` for none
    ([§4.7](/specs/lumen/layer-data#47-ltbl---layer-table-chunk)). The fields that chunk carries
    replace the interpolated values, field by field; a field it omits keeps the value the
