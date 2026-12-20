@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T12:22:34.659Z",
+  "generatedAt": "2026-12-20T12:29:10.762Z",
   "source": "https://api.github.com/orgs/Open-Resin-Alliance",
   "org": {
     "login": "Open-Resin-Alliance",
@@ -10,16 +10,16 @@
     "blog": "https://openresin.org",
     "email": "info@openresin.org",
     "publicRepos": 22,
-    "followers": 36,
+    "followers": 37,
     "createdAt": "2024-08-15T14:06:53Z"
   },
   "totals": {
     "repos": 19,
-    "forks": 67,
-    "stars": 140,
+    "forks": 71,
+    "stars": 143,
     "openIssues": 202,
-    "openPulls": 45,
-    "commits": 5301,
+    "openPulls": 48,
+    "commits": 5306,
     "contributors": 21,
     "languages": {
       "Rust": 7,
@@ -149,9 +149,9 @@
       "language": "Rust",
       "license": "MIT",
       "stars": 0,
-      "forks": 5,
+      "forks": 7,
       "openIssues": 0,
-      "openPulls": 2,
+      "openPulls": 3,
       "commits": 100,
       "watchers": null,
       "isFork": false,
@@ -337,10 +337,10 @@
       "homepage": "https://dragonfruit-slicer.com",
       "language": "TypeScript",
       "license": "AGPL-3.0",
-      "stars": 114,
-      "forks": 45,
+      "stars": 117,
+      "forks": 47,
       "openIssues": 201,
-      "openPulls": 31,
+      "openPulls": 32,
       "commits": 4091,
       "watchers": null,
       "isFork": false,
@@ -350,8 +350,8 @@
       "topics": [],
       "defaultBranch": "main",
       "createdAt": "2025-11-11T20:44:18Z",
-      "updatedAt": "2026-12-18T21:03:19Z",
-      "pushedAt": "2026-12-17T20:44:12Z",
+      "updatedAt": "2026-12-19T20:56:52Z",
+      "pushedAt": "2026-12-19T23:39:49Z",
       "latestRelease": {
         "repo": "DragonFruit",
         "tag": "v0.3.3",
@@ -429,7 +429,7 @@
       "stars": 1,
       "forks": 0,
       "openIssues": 0,
-      "openPulls": 0,
+      "openPulls": 1,
       "commits": 93,
       "watchers": null,
       "isFork": false,
@@ -447,7 +447,7 @@
       "defaultBranch": "main",
       "createdAt": "2026-07-05T04:45:16Z",
       "updatedAt": "2026-10-05T01:33:19Z",
-      "pushedAt": "2026-10-05T01:33:18Z",
+      "pushedAt": "2026-12-19T17:07:36Z",
       "latestRelease": {
         "repo": "LumenFormat",
         "tag": "v1.0",
@@ -500,7 +500,7 @@
       "defaultBranch": "main",
       "createdAt": "2023-01-03T16:28:23Z",
       "updatedAt": "2026-11-10T17:25:43Z",
-      "pushedAt": "2026-12-12T23:31:14Z",
+      "pushedAt": "2026-12-20T01:06:21Z",
       "latestRelease": {
         "repo": "Odyssey",
         "tag": "BRANCH_klipper_refactor",
@@ -817,7 +817,7 @@
       "forks": 0,
       "openIssues": 0,
       "openPulls": 0,
-      "commits": 317,
+      "commits": 322,
       "watchers": null,
       "isFork": false,
       "isTemplate": false,
@@ -827,7 +827,7 @@
       "defaultBranch": "main",
       "createdAt": "2025-02-09T23:58:09Z",
       "updatedAt": "2026-11-12T16:21:36Z",
-      "pushedAt": "2026-12-18T13:18:45Z",
+      "pushedAt": "2026-12-19T20:08:26Z",
       "latestRelease": null,
       "latestStableRelease": null,
       "recentReleases": []
@@ -1207,6 +1207,43 @@
   ],
   "activity": [
     {
+      "repo": "df-plugin-ctb",
+      "date": "2026-12-20T07:18:37Z",
+      "actor": "ObeseCatLord",
+      "avatar": "https://avatars.githubusercontent.com/u/6099645?",
+      "kind": "pull_request",
+      "title": "opened pull request #15",
+      "url": null
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-20T07:18:24Z",
+      "actor": "ObeseCatLord",
+      "avatar": "https://avatars.githubusercontent.com/u/6099645?",
+      "kind": "pull_request",
+      "title": "opened pull request #1171",
+      "url": null
+    },
+    {
+      "repo": "LumenFormat",
+      "date": "2026-12-19T14:37:24Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "pull_request",
+      "title": "opened pull request #5",
+      "url": null
+    },
+    {
+      "repo": "website",
+      "date": "2026-12-18T13:18:47Z",
+      "actor": "github-actions[bot]",
+      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
+      "kind": "push",
+      "title": "pushed commits to main",
+      "url": "https://github.com/Open-Resin-Alliance/website",
+      "burst": 2
+    },
+    {
       "repo": "DragonFruit",
       "date": "2026-12-17T20:44:13Z",
       "actor": "SinXIV",
@@ -1388,7 +1425,7 @@
       "kind": "push",
       "title": "pushed commits to main",
       "url": "https://github.com/Open-Resin-Alliance/.github",
-      "burst": 7
+      "burst": 2
     }
   ],
   "warnings": [],
