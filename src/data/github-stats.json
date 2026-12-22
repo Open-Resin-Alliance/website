@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T15:38:06.407Z",
+  "generatedAt": "2026-12-22T14:13:40.574Z",
   "source": "https://api.github.com/orgs/Open-Resin-Alliance",
   "org": {
     "login": "Open-Resin-Alliance",
@@ -19,7 +19,7 @@
     "stars": 144,
     "openIssues": 219,
     "openPulls": 48,
-    "commits": 5308,
+    "commits": 5310,
     "contributors": 21,
     "languages": {
       "Rust": 7,
@@ -351,7 +351,7 @@
       "defaultBranch": "main",
       "createdAt": "2025-11-11T20:44:18Z",
       "updatedAt": "2026-12-21T12:53:37Z",
-      "pushedAt": "2026-12-21T10:31:55Z",
+      "pushedAt": "2026-12-22T00:34:01Z",
       "latestRelease": {
         "repo": "DragonFruit",
         "tag": "v0.3.3",
@@ -447,7 +447,7 @@
       "defaultBranch": "main",
       "createdAt": "2026-07-05T04:45:16Z",
       "updatedAt": "2026-10-05T01:33:19Z",
-      "pushedAt": "2026-12-19T17:07:36Z",
+      "pushedAt": "2026-12-22T00:36:49Z",
       "latestRelease": {
         "repo": "LumenFormat",
         "tag": "v1.0",
@@ -817,7 +817,7 @@
       "forks": 0,
       "openIssues": 0,
       "openPulls": 0,
-      "commits": 324,
+      "commits": 326,
       "watchers": null,
       "isFork": false,
       "isTemplate": false,
@@ -827,7 +827,7 @@
       "defaultBranch": "main",
       "createdAt": "2025-02-09T23:58:09Z",
       "updatedAt": "2026-11-12T16:21:36Z",
-      "pushedAt": "2026-12-20T12:49:53Z",
+      "pushedAt": "2026-12-21T16:08:05Z",
       "latestRelease": null,
       "latestStableRelease": null,
       "recentReleases": []
@@ -1208,6 +1208,24 @@
   "activity": [
     {
       "repo": "DragonFruit",
+      "date": "2026-12-21T21:40:22Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "push",
+      "title": "pushed commits to feat/auto-supports-v3",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
+    },
+    {
+      "repo": "website",
+      "date": "2026-12-21T15:38:08Z",
+      "actor": "github-actions[bot]",
+      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
+      "kind": "push",
+      "title": "pushed commits to main",
+      "url": "https://github.com/Open-Resin-Alliance/website"
+    },
+    {
+      "repo": "DragonFruit",
       "date": "2026-12-21T13:20:30Z",
       "actor": "github-actions[bot]",
       "avatar": "https://avatars.githubusercontent.com/u/41898282?",
@@ -1403,24 +1421,6 @@
       "kind": "issue",
       "title": "labeled issue #1177",
       "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1177"
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-20T23:52:00Z",
-      "actor": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "issue",
-      "title": "labeled issue #1177",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1177"
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-20T23:51:52Z",
-      "actor": "SinXIV",
-      "avatar": "https://avatars.githubusercontent.com/u/29101872?",
-      "kind": "issue",
-      "title": "opened issue #1181",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1181"
     }
   ],
   "warnings": [],
