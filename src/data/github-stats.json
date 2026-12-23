@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:13:40.574Z",
+  "generatedAt": "2026-12-23T13:57:05.233Z",
   "source": "https://api.github.com/orgs/Open-Resin-Alliance",
   "org": {
     "login": "Open-Resin-Alliance",
@@ -19,7 +19,7 @@
     "stars": 144,
     "openIssues": 219,
     "openPulls": 48,
-    "commits": 5310,
+    "commits": 5312,
     "contributors": 21,
     "languages": {
       "Rust": 7,
@@ -500,7 +500,7 @@
       "defaultBranch": "main",
       "createdAt": "2023-01-03T16:28:23Z",
       "updatedAt": "2026-11-10T17:25:43Z",
-      "pushedAt": "2026-12-20T21:13:17Z",
+      "pushedAt": "2026-12-22T23:29:28Z",
       "latestRelease": {
         "repo": "Odyssey",
         "tag": "BRANCH_klipperudstestbranch",
@@ -817,7 +817,7 @@
       "forks": 0,
       "openIssues": 0,
       "openPulls": 0,
-      "commits": 326,
+      "commits": 328,
       "watchers": null,
       "isFork": false,
       "isTemplate": false,
@@ -827,7 +827,7 @@
       "defaultBranch": "main",
       "createdAt": "2025-02-09T23:58:09Z",
       "updatedAt": "2026-11-12T16:21:36Z",
-      "pushedAt": "2026-12-21T16:08:05Z",
+      "pushedAt": "2026-12-22T14:34:38Z",
       "latestRelease": null,
       "latestStableRelease": null,
       "recentReleases": []
@@ -1207,13 +1207,41 @@
   ],
   "activity": [
     {
+      "repo": "Odyssey",
+      "date": "2026-12-22T23:29:29Z",
+      "actor": "ada-phillips",
+      "avatar": "https://avatars.githubusercontent.com/u/14336492?",
+      "kind": "push",
+      "title": "pushed commits to klipperudstestbranch",
+      "url": "https://github.com/Open-Resin-Alliance/Odyssey"
+    },
+    {
+      "repo": "website",
+      "date": "2026-12-22T14:34:39Z",
+      "actor": "github-actions[bot]",
+      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
+      "kind": "push",
+      "title": "pushed commits to main",
+      "url": "https://github.com/Open-Resin-Alliance/website"
+    },
+    {
+      "repo": "LumenFormat",
+      "date": "2026-12-22T00:36:49Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "push",
+      "title": "pushed commits to draft/v1.1",
+      "url": "https://github.com/Open-Resin-Alliance/LumenFormat"
+    },
+    {
       "repo": "DragonFruit",
-      "date": "2026-12-21T21:40:22Z",
+      "date": "2026-12-22T00:32:55Z",
       "actor": "PaulGD03",
       "avatar": "https://avatars.githubusercontent.com/u/23582247?",
       "kind": "push",
       "title": "pushed commits to feat/auto-supports-v3",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit",
+      "burst": 3
     },
     {
       "repo": "website",
@@ -1394,33 +1422,6 @@
       "kind": "issue",
       "title": "labeled issue #1180",
       "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1180"
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-20T23:52:09Z",
-      "actor": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "issue",
-      "title": "labeled issue #1179",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1179"
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-20T23:52:05Z",
-      "actor": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "issue",
-      "title": "labeled issue #1178",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1178"
-    },
-    {
-      "repo": "DragonFruit",
-      "date": "2026-12-20T23:52:00Z",
-      "actor": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "issue",
-      "title": "labeled issue #1177",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/issues/1177"
     }
   ],
   "warnings": [],
