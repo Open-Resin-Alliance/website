@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:57:30.615Z",
+  "generatedAt": "2026-12-26T13:18:21.760Z",
   "source": "https://api.opencollective.com/graphql/v2",
   "collective": {
     "name": "Open Resin Alliance",
@@ -19,7 +19,7 @@
   "totals": {
     "backers": 19,
     "contributors": 23,
-    "raised": 3002.2,
+    "raised": 3102.2,
     "currency": "USD"
   },
   "backers": [
@@ -44,7 +44,7 @@
       "imageUrl": "https://images.opencollective.com/atlas-3dss/f607148/avatar.png",
       "url": "https://opencollective.com/atlas-3dss",
       "since": "2026-08-31T23:55:18.560Z",
-      "amount": 400,
+      "amount": 500,
       "currency": "USD",
       "recurring": true,
       "frequency": "MONTHLY",
@@ -206,20 +206,6 @@
       "recurringAmount": 5
     },
     {
-      "name": "MachineMenace",
-      "slug": "machinemenace",
-      "type": "INDIVIDUAL",
-      "imageUrl": "https://images.opencollective.com/machinemenace/avatar.png",
-      "url": "https://opencollective.com/machinemenace",
-      "since": "2026-10-17T21:33:40.397Z",
-      "amount": 10,
-      "currency": "USD",
-      "recurring": true,
-      "frequency": "MONTHLY",
-      "frequencyLabel": "Monthly",
-      "recurringAmount": 5.5
-    },
-    {
       "name": "KCast",
       "slug": "kcast",
       "type": "INDIVIDUAL",
@@ -269,6 +255,20 @@
       "url": "https://opencollective.com/guest-b4a05279",
       "since": "2026-08-27T23:18:06.426Z",
       "amount": 20,
+      "currency": "USD",
+      "recurring": false,
+      "frequency": "ONE_TIME",
+      "frequencyLabel": "One-time",
+      "recurringAmount": null
+    },
+    {
+      "name": "MachineMenace",
+      "slug": "machinemenace",
+      "type": "INDIVIDUAL",
+      "imageUrl": "https://images.opencollective.com/machinemenace/avatar.png",
+      "url": "https://opencollective.com/machinemenace",
+      "since": "2026-10-17T21:33:40.397Z",
+      "amount": 10,
       "currency": "USD",
       "recurring": false,
       "frequency": "ONE_TIME",
