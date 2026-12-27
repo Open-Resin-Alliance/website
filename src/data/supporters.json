@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:18:21.760Z",
+  "generatedAt": "2026-12-27T13:29:02.023Z",
   "source": "https://api.opencollective.com/graphql/v2",
   "collective": {
     "name": "Open Resin Alliance",
@@ -19,7 +19,7 @@
   "totals": {
     "backers": 19,
     "contributors": 23,
-    "raised": 3102.2,
+    "raised": 3132.2,
     "currency": "USD"
   },
   "backers": [
@@ -80,27 +80,13 @@
       "recurringAmount": 107.2
     },
     {
-      "name": "Concepts 3D",
-      "slug": "concepts3d",
-      "type": "ORGANIZATION",
-      "imageUrl": "https://images.opencollective.com/concepts3d/8ba9504/logo.png",
-      "url": "https://concepts3d.ca",
-      "since": "2026-08-27T22:33:12.638Z",
-      "amount": 60,
-      "currency": "USD",
-      "recurring": true,
-      "frequency": "MONTHLY",
-      "frequencyLabel": "Monthly",
-      "recurringAmount": 15
-    },
-    {
       "name": "Kryz Slaughter",
       "slug": "kryz-slaughter",
       "type": "INDIVIDUAL",
       "imageUrl": "https://images.opencollective.com/kryz-slaughter/c64838c/avatar.png",
       "url": "https://opencollective.com/kryz-slaughter",
       "since": "2026-08-27T16:34:16.451Z",
-      "amount": 60,
+      "amount": 75,
       "currency": "USD",
       "recurring": true,
       "frequency": "MONTHLY",
@@ -114,6 +100,20 @@
       "imageUrl": "https://images.opencollective.com/rob-skinner/9066456/avatar.png",
       "url": "https://opencollective.com/rob-skinner",
       "since": "2026-08-27T10:26:21.333Z",
+      "amount": 75,
+      "currency": "USD",
+      "recurring": true,
+      "frequency": "MONTHLY",
+      "frequencyLabel": "Monthly",
+      "recurringAmount": 15
+    },
+    {
+      "name": "Concepts 3D",
+      "slug": "concepts3d",
+      "type": "ORGANIZATION",
+      "imageUrl": "https://images.opencollective.com/concepts3d/8ba9504/logo.png",
+      "url": "https://concepts3d.ca",
+      "since": "2026-08-27T22:33:12.638Z",
       "amount": 60,
       "currency": "USD",
       "recurring": true,
