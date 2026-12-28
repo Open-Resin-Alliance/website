@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T13:29:02.023Z",
+  "generatedAt": "2026-12-28T16:51:14.142Z",
   "source": "https://api.opencollective.com/graphql/v2",
   "collective": {
     "name": "Open Resin Alliance",
@@ -78,20 +78,6 @@
       "frequency": "YEARLY",
       "frequencyLabel": "Yearly",
       "recurringAmount": 107.2
-    },
-    {
-      "name": "Kryz Slaughter",
-      "slug": "kryz-slaughter",
-      "type": "INDIVIDUAL",
-      "imageUrl": "https://images.opencollective.com/kryz-slaughter/c64838c/avatar.png",
-      "url": "https://opencollective.com/kryz-slaughter",
-      "since": "2026-08-27T16:34:16.451Z",
-      "amount": 75,
-      "currency": "USD",
-      "recurring": true,
-      "frequency": "MONTHLY",
-      "frequencyLabel": "Monthly",
-      "recurringAmount": 15
     },
     {
       "name": "Rob Skinner",
@@ -227,6 +213,20 @@
       "url": "https://gggames.nl/",
       "since": "2026-08-29T15:51:22.167Z",
       "amount": 115,
+      "currency": "USD",
+      "recurring": false,
+      "frequency": "ONE_TIME",
+      "frequencyLabel": "One-time",
+      "recurringAmount": null
+    },
+    {
+      "name": "Kryz Slaughter",
+      "slug": "kryz-slaughter",
+      "type": "INDIVIDUAL",
+      "imageUrl": "https://images.opencollective.com/kryz-slaughter/c64838c/avatar.png",
+      "url": "https://opencollective.com/kryz-slaughter",
+      "since": "2026-08-27T16:34:16.451Z",
+      "amount": 75,
       "currency": "USD",
       "recurring": false,
       "frequency": "ONE_TIME",
