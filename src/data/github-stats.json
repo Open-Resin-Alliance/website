@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:51:13.927Z",
+  "generatedAt": "2026-12-29T15:08:32.260Z",
   "source": "https://api.github.com/orgs/Open-Resin-Alliance",
   "org": {
     "login": "Open-Resin-Alliance",
@@ -18,8 +18,8 @@
     "forks": 72,
     "stars": 148,
     "openIssues": 219,
-    "openPulls": 43,
-    "commits": 5322,
+    "openPulls": 44,
+    "commits": 5324,
     "contributors": 21,
     "languages": {
       "Rust": 7,
@@ -340,7 +340,7 @@
       "stars": 122,
       "forks": 47,
       "openIssues": 218,
-      "openPulls": 27,
+      "openPulls": 28,
       "commits": 4091,
       "watchers": null,
       "isFork": false,
@@ -351,13 +351,13 @@
       "defaultBranch": "main",
       "createdAt": "2025-11-11T20:44:18Z",
       "updatedAt": "2026-12-28T06:17:14Z",
-      "pushedAt": "2026-12-28T16:12:27Z",
+      "pushedAt": "2026-12-28T22:58:40Z",
       "latestRelease": {
         "repo": "DragonFruit",
         "tag": "preview_feat_auto-supports-v3",
         "name": "Feature: Auto Supports V3",
         "url": "https://github.com/Open-Resin-Alliance/DragonFruit/releases/tag/preview_feat_auto-supports-v3",
-        "publishedAt": "2026-12-27T05:20:23Z",
+        "publishedAt": "2026-12-28T22:58:44Z",
         "prerelease": true,
         "draft": false
       },
@@ -376,7 +376,7 @@
           "tag": "preview_feat_auto-supports-v3",
           "name": "Feature: Auto Supports V3",
           "url": "https://github.com/Open-Resin-Alliance/DragonFruit/releases/tag/preview_feat_auto-supports-v3",
-          "publishedAt": "2026-12-27T05:20:23Z",
+          "publishedAt": "2026-12-28T22:58:44Z",
           "prerelease": true,
           "draft": false
         },
@@ -817,7 +817,7 @@
       "forks": 0,
       "openIssues": 0,
       "openPulls": 0,
-      "commits": 338,
+      "commits": 340,
       "watchers": null,
       "isFork": false,
       "isTemplate": false,
@@ -827,7 +827,7 @@
       "defaultBranch": "main",
       "createdAt": "2025-02-09T23:58:09Z",
       "updatedAt": "2026-11-12T16:21:36Z",
-      "pushedAt": "2026-12-27T13:55:34Z",
+      "pushedAt": "2026-12-28T17:13:05Z",
       "latestRelease": null,
       "latestStableRelease": null,
       "recentReleases": []
@@ -860,7 +860,7 @@
       "tag": "preview_feat_auto-supports-v3",
       "name": "Feature: Auto Supports V3",
       "url": "https://github.com/Open-Resin-Alliance/DragonFruit/releases/tag/preview_feat_auto-supports-v3",
-      "publishedAt": "2026-12-27T05:20:23Z",
+      "publishedAt": "2026-12-28T22:58:44Z",
       "prerelease": true,
       "draft": false
     },
@@ -1207,8 +1207,35 @@
   ],
   "activity": [
     {
+      "repo": "DragonFruit",
+      "date": "2026-12-29T12:49:16Z",
+      "actor": "FREEZX",
+      "avatar": "https://avatars.githubusercontent.com/u/243900?",
+      "kind": "pull_request",
+      "title": "opened pull request #1190",
+      "url": null
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-28T22:58:44Z",
+      "actor": "github-actions[bot]",
+      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
+      "kind": "release",
+      "title": "released preview_feat_auto-supports-v3",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/releases/tag/preview_feat_auto-supports-v3"
+    },
+    {
+      "repo": "DragonFruit",
+      "date": "2026-12-28T19:25:26Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "push",
+      "title": "pushed commits to feat/auto-supports-v3",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
+    },
+    {
       "repo": "website",
-      "date": "2026-12-27T13:55:34Z",
+      "date": "2026-12-28T17:13:06Z",
       "actor": "github-actions[bot]",
       "avatar": "https://avatars.githubusercontent.com/u/41898282?",
       "kind": "push",
@@ -1217,12 +1244,21 @@
     },
     {
       "repo": "DragonFruit",
-      "date": "2026-12-27T05:20:23Z",
+      "date": "2026-12-27T14:30:44Z",
+      "actor": "PaulGD03",
+      "avatar": "https://avatars.githubusercontent.com/u/23582247?",
+      "kind": "push",
+      "title": "pushed commits to feat/auto-supports-v3",
+      "url": "https://github.com/Open-Resin-Alliance/DragonFruit"
+    },
+    {
+      "repo": "website",
+      "date": "2026-12-27T13:55:34Z",
       "actor": "github-actions[bot]",
       "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "release",
-      "title": "released preview_feat_auto-supports-v3",
-      "url": "https://github.com/Open-Resin-Alliance/DragonFruit/releases/tag/preview_feat_auto-supports-v3"
+      "kind": "push",
+      "title": "pushed commits to main",
+      "url": "https://github.com/Open-Resin-Alliance/website"
     },
     {
       "repo": "DragonFruit",
@@ -1391,34 +1427,6 @@
       "title": "pushed commits to feat/auto-supports-v3",
       "url": "https://github.com/Open-Resin-Alliance/DragonFruit",
       "burst": 2
-    },
-    {
-      "repo": "website",
-      "date": "2026-12-25T14:15:53Z",
-      "actor": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "push",
-      "title": "pushed commits to main",
-      "url": "https://github.com/Open-Resin-Alliance/website",
-      "burst": 4
-    },
-    {
-      "repo": "Odyssey",
-      "date": "2026-12-22T23:29:29Z",
-      "actor": "ada-phillips",
-      "avatar": "https://avatars.githubusercontent.com/u/14336492?",
-      "kind": "push",
-      "title": "pushed commits to klipperudstestbranch",
-      "url": "https://github.com/Open-Resin-Alliance/Odyssey"
-    },
-    {
-      "repo": "website",
-      "date": "2026-12-22T14:34:39Z",
-      "actor": "github-actions[bot]",
-      "avatar": "https://avatars.githubusercontent.com/u/41898282?",
-      "kind": "push",
-      "title": "pushed commits to main",
-      "url": "https://github.com/Open-Resin-Alliance/website"
     }
   ],
   "warnings": [],
